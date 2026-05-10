@@ -1,0 +1,1328 @@
+/* ==========================================================================
+   RESPONSIVE.CSS — NBS Holdings
+   Comprehensive responsive overrides for all pages & components
+   Breakpoints: 1200px | 1024px | 900px | 768px | 600px | 480px | 360px
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. GLOBAL RESETS & HELPERS
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Prevent horizontal scroll globally */
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+
+/* ==========================================================================
+   NAVBAR
+   ========================================================================== */
+
+/* Hamburger button — hidden on desktop */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  z-index: 300;
+  flex-shrink: 0;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background-color: #1C1301;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile nav drawer */
+.nav-drawer {
+  display: none;
+}
+
+/* 1280px — start tightening spacing */
+@media (max-width: 1280px) {
+  header .container {
+    padding: 0 24px;
+  }
+
+  .logo-brand img {
+    height: 90px; /* keep original size as long as possible */
+  }
+
+  nav ul li {
+    margin: 0 12px;
+  }
+
+  nav ul li a {
+    font-size: 16px;
+  }
+
+  .nav-button {
+    padding: 11px 22px;
+    font-size: 14px;
+  }
+}
+
+/* 1100px — compress nav links and button */
+@media (max-width: 1100px) {
+  header .container {
+    padding: 0 16px;
+    gap: 6px;
+  }
+
+  .logo-brand {
+    flex-shrink: 0;
+  }
+
+  .logo-brand img {
+    height: 80px;
+  }
+
+  nav {
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  nav ul li {
+    margin: 0 8px;
+  }
+
+  nav ul li a {
+    font-size: 14px;
+  }
+
+  .cta-button {
+    flex-shrink: 0;
+    padding-right: 6px;
+  }
+
+  .nav-button {
+    padding: 10px 16px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .language-selector {
+    flex-shrink: 0;
+  }
+}
+
+/* 960px — hide CTA button, shrink further */
+@media (max-width: 960px) {
+  .logo-brand img {
+    height: 72px;
+  }
+
+  .cta-button {
+    display: none;
+  }
+
+  nav ul li {
+    margin: 0 7px;
+  }
+
+  nav ul li a {
+    font-size: 13px;
+  }
+}
+
+/* 860px — shrink more, almost at hamburger point */
+@media (max-width: 860px) {
+  .logo-brand img {
+    height: 65px;
+  }
+
+  nav ul li {
+    margin: 0 5px;
+  }
+
+  nav ul li a {
+    font-size: 12px;
+  }
+
+  .language-selector .language-link {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    flex-wrap: nowrap;
+  }
+
+  /* Hide desktop nav, CTA, and language toggle */
+  header nav,
+  header .cta-button,
+  header .language-selector {
+    display: none;
+  }
+
+  /* Show hamburger */
+  .nav-hamburger {
+    display: flex;
+  }
+
+  .logo-brand img {
+    height: 58px;
+  }
+
+  /* Full-screen mobile menu overlay */
+  .nav-drawer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    inset: 0;
+    background-color: #D2D3D4;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .nav-drawer.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .nav-drawer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+    text-align: center;
+  }
+
+  .nav-drawer ul li {
+    margin: 18px 0;
+  }
+
+  .nav-drawer ul li a {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1C1301;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-drawer ul li a:hover,
+  .nav-drawer ul li a.active {
+    color: #4D687E;
+  }
+
+  .nav-drawer .drawer-cta {
+    margin-top: 10px;
+  }
+
+  .nav-drawer .nav-button {
+    padding: 14px 40px;
+    font-size: 1rem;
+  }
+
+  .nav-drawer .language-selector {
+    display: block;
+    margin-top: 20px;
+  }
+
+  .nav-drawer .language-selector .language-link {
+    font-size: 1.3rem;
+    color: #1C1301;
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-brand img {
+    height: 48px;
+  }
+}
+
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+
+  .footer-brand {
+    grid-column: span 2;
+    text-align: center;
+  }
+
+  .footer-logo {
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .footer-logo .logo-text img {
+    height: 140px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footer-brand {
+    grid-column: span 1;
+  }
+
+  .footer-logo .logo-text img {
+    height: 110px;
+  }
+
+  .footer-copyright-row {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .footer-legal-links {
+    margin-top: 6px;
+  }
+
+  .footer-legal-links a {
+    margin: 0 8px;
+  }
+
+  .social-icons {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+
+/* ==========================================================================
+   HOMEPAGE
+   ========================================================================== */
+
+/* --- Hero / Dynamic Banner --- */
+@media (max-width: 1024px) {
+  .dynamic-banner {
+    min-height: 420px;
+    margin-bottom: -70px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dynamic-banner {
+    min-height: 360px;
+    margin-bottom: -50px;
+  }
+
+  .logo-on-banner {
+    height: 70px;
+  }
+
+  .banner-content {
+    padding: 30px 20px;
+  }
+
+  .banner-cta {
+    padding: 11px 22px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dynamic-banner {
+    min-height: 300px;
+    margin-bottom: -40px;
+  }
+
+  .logo-on-banner {
+    height: 55px;
+  }
+}
+
+/* --- Company Introduction --- */
+@media (max-width: 768px) {
+  .company-introduction {
+    padding-top: 120px;
+    padding-bottom: 60px;
+    /* Disable parallax on mobile (causes layout issues) */
+    background-attachment: scroll;
+  }
+
+  .company-introduction .container-introduction {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .company-introduction {
+    padding-top: 100px;
+    padding-bottom: 50px;
+  }
+}
+
+/* --- Animated Counters --- */
+.animated-counters {
+  overflow: hidden;
+}
+
+.animated-counters .counters-grid {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .animated-counters .counters-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0;
+    width: 100%;
+  }
+
+  .animated-counters .counter-item {
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row-reverse;
+    text-align: left;
+  }
+
+  .animated-counters .counter-item:last-child {
+    border-bottom: none;
+  }
+
+  .animated-counters .counter-value {
+    font-size: clamp(1.8rem, 7vw, 2.4rem) !important;
+    margin-bottom: 0;
+  }
+
+  .animated-counters .counter-label {
+    font-size: clamp(0.85rem, 3vw, 1rem);
+    letter-spacing: 0.5px;
+  }
+
+  .animated-counters {
+    padding: 30px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .animated-counters .counter-item {
+    padding: 16px 20px;
+  }
+
+  .animated-counters .counter-value {
+    font-size: clamp(1.5rem, 6vw, 2rem) !important;
+  }
+}
+
+/* --- Partners Section ---
+   .container is also used by Navbar as display:flex — we must override it
+   specifically inside .partners-section so the heading stacks above the grid
+-------------------------------------------------------------------------- */
+.partners-section .container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.partners-section .partners-heading {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* logos grid always 4 cols, scaled with clamp */
+.partners-section .logos-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.partner-logo-container {
+  min-width: 0;
+}
+
+.partner-icon-placeholder {
+  font-size: clamp(1.2rem, 4vw, 2.5rem);
+}
+
+.partner-name-label {
+  font-size: clamp(0.55rem, 1.8vw, 1rem);
+  word-break: break-word;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .partners-section .logos-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 14px;
+  }
+  .partners-section {
+    padding: 60px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .partners-section .container {
+    width: 96%;
+    padding: 0 10px;
+  }
+  .partners-section .logos-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0;
+  }
+  .partners-section .partner-logo-container {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    text-align: left;
+  }
+  .partners-section .partner-logo-container:last-child {
+    border-bottom: none;
+  }
+  .partners-section .partner-icon-placeholder {
+    font-size: 1.6rem;
+    margin-bottom: 0;
+  }
+  .partners-section .partner-name-label {
+    font-size: 1rem;
+  }
+  .partners-section .partners-heading {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .partners-section .container {
+    width: 100%;
+    padding: 0 8px;
+  }
+}
+
+
+/* ==========================================================================
+   ABOUT PAGE
+   ========================================================================== */
+
+/* --- Hero Banner --- */
+@media (max-width: 900px) {
+  .about-intro-banner {
+    padding: 80px 20px 60px;
+    margin-bottom: -40px;
+  }
+
+  .banner-title {
+    font-size: 2.2rem;
+  }
+
+  .banner-paragraph {
+    font-size: 1rem;
+    text-indent: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-intro-banner {
+    padding: 60px 16px 50px;
+    margin-bottom: -30px;
+  }
+
+  .banner-title {
+    font-size: 1.8rem;
+  }
+
+  .banner-paragraph {
+    font-size: 0.95rem;
+    text-indent: 0;
+    text-align: left;
+  }
+}
+
+/* --- Vision / Mission --- */
+@media (max-width: 900px) {
+  .about-hero-section {
+    padding: 100px 0 60px;
+  }
+
+  .vision-mission-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 20px;
+  }
+
+  .section-heading {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-hero-section {
+    padding: 80px 0 50px;
+  }
+
+  .section-body {
+    font-size: 1rem;
+  }
+}
+
+/* --- Core Values --- */
+@media (max-width: 1100px) {
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .core-values-section {
+    background-attachment: scroll;
+  }
+}
+
+@media (max-width: 600px) {
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .core-values-section {
+    padding: 70px 0;
+    margin-top: -20px;
+  }
+
+  .main-section-heading {
+    font-size: 1.8rem;
+    margin-bottom: 36px;
+  }
+}
+
+/* --- CEO Message --- */
+@media (max-width: 1100px) {
+  .ceo-content-flex {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .ceo-image-container {
+    flex: none;
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .ceo-text-block {
+    text-align: center;
+  }
+
+  .ceo-quote {
+    border-left: none;
+    border-top: 4px solid #C2B280;
+    padding-left: 0;
+    padding-top: 16px;
+    font-size: 1.2rem;
+  }
+
+  .signature-container {
+    margin-left: 0;
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .ceo-message-section {
+    padding: 60px 0;
+  }
+
+  .ceo-quote {
+    font-size: 1.1rem;
+  }
+
+  .ceo-signature-name {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ceo-image-container {
+    max-width: 220px;
+  }
+
+  .ceo-quote {
+    font-size: 1rem;
+  }
+}
+
+/* --- Expert Team --- */
+@media (max-width: 1100px) {
+  .expert-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .expert-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .expert-team-section {
+    padding: 60px 0;
+  }
+}
+
+/* --- Expert Modal --- */
+@media (max-width: 768px) {
+  .expert-modal-overlay {
+    padding: 10px;
+    align-items: flex-end;
+  }
+
+  .expert-modal-content {
+    max-height: 95vh;
+    border-radius: 20px 20px 0 0;
+    width: 100%;
+  }
+
+  .modal-expert-header {
+    flex-direction: column;
+    text-align: center;
+    padding: 28px 20px 18px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .modal-expert-image {
+    margin-right: 0;
+    margin-bottom: 16px;
+  }
+
+  .modal-expert-body {
+    padding: 20px 18px;
+  }
+
+  .modal-expert-info h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-expert-image img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .modal-expert-info h2 {
+    font-size: 1.3rem;
+  }
+
+  .specialties-tags {
+    justify-content: center;
+  }
+
+  .specialty-tag {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+  }
+}
+
+
+/* ==========================================================================
+   SERVICES PAGE
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .services-hero {
+    padding: 80px 20px 70px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .pillars-section {
+    padding: 70px 5%;
+  }
+
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .workflow-section {
+    padding: 70px 5%;
+  }
+
+  .workflow-timeline {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .workflow-line {
+    display: none;
+  }
+
+  .workflow-step {
+    min-width: unset;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .sectors-section {
+    padding: 70px 5%;
+  }
+
+  .sectors-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .services-hero {
+    padding: 60px 16px 50px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.9rem;
+  }
+
+  .services-headtext {
+    padding-bottom: 24px;
+  }
+
+  .section-title {
+    font-size: 1.6rem;
+    margin-bottom: 36px;
+  }
+
+  .section-title-1 {
+    font-size: 1.8rem;
+    margin-bottom: 36px;
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sectors-section {
+    padding: 60px 4%;
+  }
+
+  .sectors-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 14px;
+    margin-top: 30px;
+  }
+
+  .sector-item {
+    padding: 22px 12px;
+    min-width: 0;
+  }
+
+  .sector-item p {
+    font-size: clamp(0.75rem, 3vw, 1rem);
+  }
+
+  .sector-icon {
+    width: clamp(24px, 5vw, 35px);
+    height: clamp(24px, 5vw, 35px);
+  }
+}
+
+@media (max-width: 380px) {
+  .sectors-section {
+    padding: 50px 3%;
+  }
+
+  .sectors-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px;
+  }
+
+  .sector-item {
+    padding: 16px 8px;
+  }
+
+  .sector-item p {
+    font-size: clamp(0.65rem, 2.8vw, 0.85rem);
+  }
+}
+
+@media (max-width: 280px) {
+  .sectors-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* ==========================================================================
+   CAREERS PAGE
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .careers-hero {
+    padding: 80px 0;
+    margin-bottom: 50px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.8rem;
+  }
+
+  .openings-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .careers-wrapper {
+    padding: 0 16px;
+  }
+
+  .careers-hero {
+    padding: 60px 0;
+    margin-bottom: 40px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+    padding: 0 16px;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .openings-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .apply-section,
+  .talent-section {
+    padding: 36px 20px;
+    margin-bottom: 40px;
+  }
+
+  .apply-form {
+    padding: 0;
+  }
+
+  .talent-card h3 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 1.8rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .apply-section,
+  .talent-section {
+    padding: 28px 16px;
+    border-radius: 14px;
+  }
+
+  .job-card {
+    padding: 22px 18px;
+  }
+
+  .submit-btn {
+    font-size: 1rem;
+    padding: 14px 24px;
+  }
+
+  .talent-card h3 {
+    font-size: 1.4rem;
+  }
+
+  .talent-card p {
+    font-size: 1rem;
+  }
+}
+
+
+/* ==========================================================================
+   NEWS PAGE
+   ========================================================================== */
+
+/* Fix overly large padding on .container and .container-01 */
+@media (max-width: 1200px) {
+  .news-page .container {
+    padding: 0 60px;
+  }
+
+  .container-01 {
+    padding: 0 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .news-page .container {
+    padding: 0 30px;
+  }
+
+  .container-01 {
+    padding: 0 24px;
+  }
+
+  .news-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .news-page .container {
+    padding: 0 20px;
+  }
+
+  .container-01 {
+    padding: 0 16px;
+  }
+
+  .page-header {
+    padding: 2.5rem 16px 1.5rem;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .article-detail {
+    padding: 1.5rem;
+  }
+
+  .article-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .share-buttons {
+    flex-direction: column;
+  }
+
+  .share-btn {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .news-page .container,
+  .container-01 {
+    padding: 0 12px;
+  }
+
+  .page-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .page-header p {
+    font-size: 0.95rem;
+  }
+
+  .card-content h3 {
+    font-size: 1.1rem;
+  }
+
+  .article-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .article-meta {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .article-image {
+    max-height: 220px;
+  }
+}
+
+
+/* ==========================================================================
+   CONTACT PAGE
+   ========================================================================== */
+
+/* Fix the huge inline padding on .contact-hero .container */
+@media (max-width: 1200px) {
+  .contact-hero .container {
+    padding-inline-start: 0 !important;
+    padding: 0 30px;
+    display: block;
+  }
+}
+
+@media (max-width: 1200px) {
+  .three-column-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .form-column {
+    grid-column: 1 / -1;
+    order: 3;
+    margin-top: 1rem;
+  }
+
+  .phone-mockup {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 968px) {
+  .contact-hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .contact-hero p {
+    font-size: 1.1rem;
+    padding: 0 16px;
+  }
+
+  .tagline {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-hero {
+    padding: 3rem 0;
+  }
+
+  .contact-hero h1 {
+    font-size: 1.9rem;
+  }
+
+  .three-column-section {
+    padding: 2rem 0;
+  }
+
+  .three-column-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .form-column {
+    grid-column: auto;
+    order: unset;
+  }
+
+  .map-wrapper {
+    height: 320px;
+  }
+
+  .phone-mockup {
+    max-width: 100%;
+    border-radius: 20px;
+  }
+
+  .contact-info-sidebar {
+    padding: 1.8rem;
+  }
+
+  .contact-form {
+    padding: 1.5rem;
+  }
+
+  .contact-form h2 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-hero .container {
+    padding: 0 14px !important;
+  }
+
+  .contact-hero h1 {
+    font-size: 1.6rem;
+  }
+
+  .contact-hero p {
+    font-size: 0.95rem;
+  }
+
+  .tagline {
+    font-size: 0.95rem;
+    padding-top: 1rem;
+  }
+
+  .phone-mockup {
+    border-radius: 16px;
+    padding: 14px 10px 28px;
+  }
+
+  .contact-info-sidebar {
+    padding: 1.4rem;
+  }
+
+  .contact-item {
+    flex-direction: column;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .contact-icon {
+    margin-right: 0;
+    margin-bottom: 8px;
+  }
+
+  .social-links {
+    gap: 0.6rem;
+  }
+
+  .social-link {
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
+  }
+
+  .map-wrapper {
+    height: 260px;
+  }
+}
+
+
+/* ==========================================================================
+   UTILITY — container-introduction global fix
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .container-introduction {
+    width: 92%;
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container-introduction {
+    width: 96%;
+    padding: 0 12px;
+  }
+}
+
+
+/* ==========================================================================
+   SECTION SPACING — tighten vertical padding on small screens
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .core-values-section,
+  .ceo-message-section,
+  .expert-team-section,
+  .about-hero-section,
+  .pillars-section,
+  .workflow-section,
+  .sectors-section,
+  .partners-section {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .core-values-section,
+  .ceo-message-section,
+  .expert-team-section,
+  .about-hero-section,
+  .pillars-section,
+  .workflow-section,
+  .sectors-section,
+  .partners-section {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+}
+
+
+/* ==========================================================================
+   DISABLE PARALLAX ON MOBILE (causes jank on iOS/Android)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .core-values-section,
+  .company-introduction {
+    background-attachment: scroll !important;
+  }
+}
+
+
+/* ==========================================================================
+   ANIMATIONS — reduce motion for accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

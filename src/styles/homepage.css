@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --- 1. DYNAMIC BANNER / HERO SECTION --- */
+.dynamic-banner {
+    background-color: #22304B;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: #D2D3D4;
+    margin-bottom: -100px;
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.banner-content {
+    position: relative;
+    z-index: 11;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: transparent;
+    padding: 20px;
+}
+
+.logo-on-banner {
+    height: 90px;
+    margin-bottom: 20px;
+    max-width: 100%;
+}
+
+.event-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.event-subtitle {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    margin-bottom: 20px;
+    color: #D2D3D4;
+}
+
+.banner-cta {
+    display: inline-block;
+    padding: 12px 25px;
+    margin-top: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #1C1301;
+    background-color: #D2D3D4;
+    border-radius: 4px;
+    transition: all 0.5s ease;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.banner-cta:hover {
+    background-color: #6096ba;
+    transform: translateY(-2px);
+}
+
+/* --- 2. COMPANY INTRODUCTION --- */
+.company-introduction {
+    z-index: 5;
+    position: relative;
+    overflow: hidden;
+    background-image: url('/images/Courtesy-ArchDaily-1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    padding-top: 180px;
+    padding-bottom: 80px;
+    text-align: center;
+}
+
+.company-introduction::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(28, 19, 1, 0.75);
+    z-index: 6;
+}
+
+.company-introduction .container-introduction {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 7;
+    padding: 0 20px;
+}
+
+.intro-headline {
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.intro-body {
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
+    line-height: 1.6;
+    color: #D2D3D4;
+    margin-bottom: 30px;
+}
+
+.intro-cta-link {
+    text-decoration: none;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 2px solid #A6897E;
+    padding-bottom: 5px;
+    transition: border-color 0.3s, color 0.3s;
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
+}
+
+.intro-cta-link:hover {
+    color: #A6897E;
+    border-color: #ffffff;
+}
+
+/* --- 3. PARTNERS SECTION --- */
+.partners-section {
+    background-color: #c1a38c;
+    padding: 80px 0;
+    color: #ffffff;
+    position: relative;
+    z-index: 9;
+    box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.3);
+}
+
+.partners-section .partners-inner {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.partners-heading {
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    color: #1C1301;
+    margin-bottom: 40px;
+}
+
+.partners-heading .white-text {
+    color: #ffffff;
+}
+
+.logos-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    align-items: center;
+    text-align: center;
+}
+
+.partner-logo-container {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #ffffff;
+    transition: color 0.3s;
+}
+
+.partner-logo-container:hover {
+    color: #191814;
+}
+
+.partner-icon-placeholder {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    filter: grayscale(100%);
+    opacity: 0.8;
+    transition: filter 0.4s, opacity 0.4s;
+}
+
+.partner-logo-container:hover .partner-icon-placeholder {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+.partner-name-label {
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* --- 4. ANIMATED COUNTERS --- */
+.animated-counters {
+    background-color: #22304B;
+    padding: 60px 0;
+    text-align: center;
+    position: relative;
+    z-index: 8;
+    box-shadow: inset 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.animated-counters .counters-grid {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+@media (min-width: 769px) {
+    .animated-counters .counters-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .animated-counters .counters-grid {
+        grid-template-columns: 1fr !important;
+        gap: 0;
+        width: 100%;
+    }
+
+    .animated-counters .counter-item {
+        padding: 20px 24px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-direction: row-reverse;
+        text-align: left;
+    }
+
+    .animated-counters .counter-item:last-child {
+        border-bottom: none;
+    }
+}
+
+/* Partners responsive */
+@media (max-width: 900px) {
+    .logos-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .logos-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .partner-logo-container {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 16px;
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        text-align: left;
+    }
+
+    .partner-logo-container:last-child {
+        border-bottom: none;
+    }
+
+    .partner-icon-placeholder {
+        font-size: 1.6rem;
+        margin-bottom: 0;
+    }
+
+    .partner-name-label {
+        font-size: 1rem;
+    }
+
+    .partners-heading {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+    }
+
+    .partners-section {
+        padding: 50px 0;
+    }
+}
+
+.counter-item {
+    padding: 20px 10px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: transform 0.3s ease-out, background-color 0.3s ease;
+    border-radius: 4px;
+}
+
+.counter-item:hover {
+    background-color: rgba(28, 19, 1, 0.1);
+    box-shadow: 0 5px 0 0 #C2B280;
+    transform: translateY(-5px);
+}
+
+.counter-value {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: #C2B280;
+    margin-bottom: 5px;
+    line-height: 1.1;
+    display: block;
+    transition: transform 0.3s ease-out, color 0.3s ease;
+}
+
+.counter-item:hover .counter-value {
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+.counter-value .number-display {
+    transition: color 0.3s ease;
+    display: inline-block;
+}
+
+.counter-label {
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    font-weight: 500;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
